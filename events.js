@@ -137,7 +137,7 @@
     if (opt.state === 'open') {
       return '<a class="' + cls + '" href="' + esc(opt.href) + '" target="_blank" rel="noopener noreferrer" data-ticket-option="' + esc(opt.id) + '"' +
         (opt.provider ? ' data-provider="' + esc(opt.provider) + '"' : '') + '>' +
-        esc(opt.buttonLabel) + ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens Razorpay in a new tab)</span></a>';
+        esc(opt.buttonLabel) + ' <span aria-hidden="true">↗</span><span class="sr-only">' + (opt.provider === 'external' ? ' (opens in a new tab)' : ' (opens Razorpay in a new tab)') + '</span></a>';
     }
     if (opt.state === 'coming-soon') {
       return '<button type="button" class="' + cls + '" aria-disabled="true" data-ticket-state="coming-soon" data-ticket-option="' + esc(opt.id) + '">' +

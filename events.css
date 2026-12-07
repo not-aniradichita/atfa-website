@@ -735,3 +735,29 @@ a.btn-r.aev-lp-btn{color:#fff;}
 .stu-know-ic{font-size:1.3rem;line-height:1.3;flex:0 0 auto;}
 .stu-know b{display:block;color:#f6ecd6;font-size:.95rem;}
 @media (max-width:640px){.stu-know{grid-template-columns:1fr;}}
+
+/* ── newsprint (vintage red-on-cream newspaper), opt-in with theme:"newsprint" in the data ── */
+.aev-theme-newsprint.aev-feature{border:1px solid #9c141b;outline:3px double #9c141b;outline-offset:-10px;border-radius:2px;color:#1d1513;font-family:Georgia,'Times New Roman',serif;
+  background:radial-gradient(rgba(29,21,19,.07) 1px,transparent 1.4px) 0 0/7px 7px,#f5f0e6;box-shadow:0 34px 80px -40px rgba(156,20,27,.75);}
+.aev-theme-newsprint .aev-poster{border-radius:0;box-shadow:0 0 0 1px #9c141b,0 18px 34px -18px rgba(60,20,10,.7);background:#f5f0e6;}
+.aev-theme-newsprint .aev-feature-title{color:#9c141b;font-family:'Playfair Display',Georgia,'Times New Roman',serif;border-bottom:4px double #9c141b;padding-bottom:10px;overflow-wrap:break-word;font-size:clamp(1.8rem,5vw,3.2rem);}
+.aev-theme-newsprint .aev-tagline{color:#740d13;}
+.aev-theme-newsprint .aev-type{color:#1d1513;}
+.aev-theme-newsprint .aev-status.is-upcoming,.aev-theme-newsprint .aev-status.is-live{color:#f5f0e6;background:#9c141b;border-color:#9c141b;border-radius:0;}
+.aev-theme-newsprint .aev-status.is-past{color:#1d1513;border-color:#1d1513;}
+.aev-theme-newsprint .aev-datebox-cal{border:1px solid #9c141b;border-radius:0;box-shadow:none;background:#fff;color:#1d1513;}
+.aev-theme-newsprint .aev-datebox-short{color:#9c141b;}
+.aev-theme-newsprint .aev-datebox-time{color:#1d1513;}
+.aev-theme-newsprint .aev-cd-unit{background:#fff;border-color:rgba(156,20,27,.5);border-radius:0;}
+.aev-theme-newsprint .aev-cd-num{color:#9c141b;}
+.aev-theme-newsprint .aev-cd-lbl,.aev-theme-newsprint .aev-cd-note{color:#3a2c29;}
+.aev-theme-newsprint .aev-feature-desc{color:#1d1513;}
+.aev-theme-newsprint .aev-tickets-h{color:#740d13;}
+.aev-theme-newsprint .aev-ticket-row{border-color:rgba(156,20,27,.5);background:rgba(156,20,27,.05);border-radius:0;}
+.aev-theme-newsprint .aev-ticket-btn{border-radius:0;}
+.aev-theme-newsprint .aev-ticket-btn[aria-disabled="true"]{color:#9c141b;border-color:#9c141b;}
+.aev-theme-newsprint .aev-ticket-btn[aria-disabled="true"]:hover{background:rgba(156,20,27,.08);}
+.aev-theme-newsprint .aev-cta-row .btn-g{background:#1d1513;color:#f5f0e6;}
+.aev-theme-newsprint .aev-cta-row .btn-r{background:#9c141b;color:#fff;}
+.aev-theme-newsprint .aev-share-status{color:#740d13;}
+.aev-theme-newsprint .aev-cd-note{flex-basis:100%;margin:0;}

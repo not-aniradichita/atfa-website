@@ -159,6 +159,90 @@
 
 window.ATFA_EVENTS = [
   {
+    "id": "filmmaking-masterclass-2026",
+    "slug": "filmmaking-masterclass",
+    "title": "Filmmaking Masterclass",
+    "tagline": "Beyond the frame lies a world of stories.",
+    "status": "upcoming",
+    "featured": true,
+    "theme": "newsprint",
+    "ctaLabel": "Read the Edition",
+    "pageUrl": "/events/filmmaking-masterclass",
+    "date": "2026-12-20",
+    "endDate": null,
+    "time": null,
+    "datePublished": null,
+    "type": "Masterclass",
+    "series": null,
+    "session": null,
+    "topic": null,
+    "description": "Explore the art, craft and language of filmmaking. A Filmmaking Masterclass on Sunday, 20 December 2026, at Aniradichita in Alkapuri, Vadodara.",
+    "longDescription": [
+      "Aniradichita Theatre & Films Association presents the Filmmaking Masterclass, a Sunday set aside for people who love watching films and want to understand how they are made.",
+      "Every film speaks. A frame decides where you look, light decides how you feel, sound fills in what the picture leaves out, and a cut decides what happens next. The masterclass opens up that conversation: the art, the craft and the language of filmmaking.",
+      "Bring your curiosity, and the stories you have been carrying around."
+    ],
+    "venue": "Aniradichita Theatre & Films Association",
+    "location": "Alkapuri, Vadodara – 390007",
+    "speakers": [],
+    "collaborators": [],
+    "organizer": "Aniradichita Theatre & Films Association",
+    "entry": null,
+    "images": [
+      {
+        "src": "assets/filmmaking-masterclass-poster.jpg",
+        "alt": "The Aniradichita Times, special filmmaking edition: a vintage red and cream newspaper front page announcing the Filmmaking Masterclass on Sunday 20 December 2026 at Aniradichita, Alkapuri, with an old film camera, a director’s chair, a spotlight and a clapperboard.",
+        "width": 1024,
+        "height": 1280
+      }
+    ],
+    "videos": [],
+    "sourceUrl": null,
+    /* Registrations: paste the https sign-up or payment link into checkoutUrl and the button goes live on the card and the page. */
+    "ticketing": {
+      "enabled": true,
+      "provider": "external",
+      "heading": "Registration",
+      "options": [
+        {
+          "id": "masterclass",
+          "label": "Filmmaking Masterclass",
+          "buttonLabel": "Register for the Masterclass",
+          "checkoutUrl": "",
+          "pendingLabel": "Registrations Coming Soon"
+        }
+      ]
+    },
+    "masterclassPage": {
+      "kicker": "The lead story",
+      "exploreHeading": "What the masterclass explores",
+      "explore": [
+        {
+          "title": "The Art",
+          "sub": "Where a film begins",
+          "text": "An idea, a point of view and a feeling worth sharing. The art is in deciding what your story is really about, and why it should be seen."
+        },
+        {
+          "title": "The Craft",
+          "sub": "How it gets made",
+          "text": "The patient work behind every scene: shaping the script, choosing the shot, handling light and sound, and bringing it together in the edit."
+        },
+        {
+          "title": "The Language",
+          "sub": "How it speaks",
+          "text": "Framing, movement, rhythm and silence: the grammar that lets a film say something without a single line of dialogue."
+        }
+      ],
+      "whoHeading": "Who should read on",
+      "who": [
+        "Film lovers who want to see how the magic is put together",
+        "Students and beginners curious about making their first film",
+        "Creators who already shoot and want to tell stories with more intent",
+        "Theatre and performing-arts people stepping towards the camera"
+      ]
+    }
+  },
+  {
     "id": "acting-filmmaking-workshop-2026",
     "slug": "acting-filmmaking-workshop",
     "title": "Acting & Filmmaking Workshop",
