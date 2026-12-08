@@ -60,9 +60,12 @@
           checkoutUrl: o.checkoutUrl,
           provider: o.provider || t.provider,
           opensAt: o.opensAt || t.opensAt,
+          closesAt: o.closesAt || t.closesAt,
           hosts: o.hosts || t.hosts,
           pendingLabel: o.pendingLabel || t.pendingLabel || 'Releasing Soon',
-          note: o.note || null
+          price: o.price || null,
+          detail: o.note || null,
+          note: [o.price, o.note].filter(Boolean).join(' · ') || null
         };
       });
     }
@@ -74,6 +77,7 @@
         checkoutUrl: t.checkoutUrl,
         provider: t.provider,
         opensAt: t.opensAt,
+        closesAt: t.closesAt,
         hosts: t.hosts,
         pendingLabel: t.pendingLabel || 'Tickets Releasing Soon',
         note: null
@@ -85,12 +89,18 @@
     var opensAt = opt.opensAt ? new Date(opt.opensAt) : null;
     if (opensAt && isNaN(opensAt.getTime())) opensAt = null;
     var released = !opensAt || now >= opensAt;
+    var closesAt = opt.closesAt ? new Date(opt.closesAt) : null;
+    if (closesAt && isNaN(closesAt.getTime())) closesAt = null;
     var live = released && isHttpsUrl(opt.checkoutUrl) && hostAllowed(opt.checkoutUrl, opt.hosts);
     return {
       id: opt.id,
       label: opt.label,
       buttonLabel: opt.buttonLabel,
       note: opt.note,
+      price: opt.price || null,
+      detail: opt.detail || null,
+      closesAt: closesAt,
+      closed: !!closesAt && now > closesAt,
       state: live ? 'open' : 'coming-soon',
       href: live ? opt.checkoutUrl.trim() : null,
       provider: opt.provider || null,
@@ -114,8 +124,11 @@
       return { state: 'hidden', heading: null, options: [], info: [] };
     }
     now = now || new Date();
+    /* an option past its closesAt is left out entirely */
     var options = normalizeOptions(t).map(function (o) {
       return resolveOption(o, now);
+    }).filter(function (o) {
+      return !o.closed;
     });
     var anyOpen = options.some(function (o) {
       return o.state === 'open';
@@ -126,6 +139,17 @@
       options: options,
       info: Array.isArray(t.info) ? t.info : []
     };
+  }
+
+  /* A page left open past a closing time still shows the old button: re-check on click and reload instead of opening it. */
+  if (root.document) {
+    root.document.addEventListener('click', function (ev) {
+      var link = ev.target && ev.target.closest ? ev.target.closest('a[data-closes]') : null;
+      if (link && Date.now() > Date.parse(link.getAttribute('data-closes'))) {
+        ev.preventDefault();
+        root.location.reload();
+      }
+    }, true);
   }
 
   ATFA.ticketing = { resolve: resolve, isHttpsUrl: isHttpsUrl };

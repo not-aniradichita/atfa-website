@@ -140,6 +140,9 @@
        info: [{ label, value }]        // optional extra rows (price, etc.)
      }
 
+     An option may also have `closesAt` (ISO time with offset): after it the
+     option is removed from the page. `price` is shown with the option.
+
      While an option's checkoutUrl is empty (or its opensAt is in the
      future) its button shows a disabled "Releasing Soon" state instead
      of a link — never a fake checkout. Paste a Razorpay Payment Page URL
@@ -198,18 +201,39 @@ window.ATFA_EVENTS = [
     ],
     "videos": [],
     "sourceUrl": null,
-    /* Registrations: paste the https sign-up or payment link into checkoutUrl and the button goes live on the card and the page. */
+    /* Registrations. An option with `closesAt` disappears after that moment (Early Bird: end of 11 December, IST). Prices must match the Razorpay pages. */
     "ticketing": {
       "enabled": true,
-      "provider": "external",
+      "provider": "razorpay",
+      "hosts": [
+        "rzp.io",
+        "razorpay.com"
+      ],
       "heading": "Registration",
       "options": [
         {
-          "id": "masterclass",
-          "label": "Filmmaking Masterclass",
-          "buttonLabel": "Register for the Masterclass",
-          "checkoutUrl": "",
-          "pendingLabel": "Registrations Coming Soon"
+          "id": "early-bird",
+          "label": "Early Bird Ticket",
+          "price": "₹849.15",
+          "note": "15% off, till 11 December",
+          "buttonLabel": "Book Early Bird",
+          "checkoutUrl": "https://rzp.io/rzp/6LhUzCV",
+          "closesAt": "2026-12-11T23:59:59+05:30"
+        },
+        {
+          "id": "regular",
+          "label": "Regular Ticket",
+          "price": "₹999",
+          "buttonLabel": "Book Regular Ticket",
+          "checkoutUrl": "https://rzp.io/rzp/91ERXXj"
+        },
+        {
+          "id": "student",
+          "label": "Student Ticket",
+          "price": "₹499",
+          "note": "For students",
+          "buttonLabel": "Book Student Ticket",
+          "checkoutUrl": "https://rzp.io/rzp/9JTKUYC"
         }
       ]
     },

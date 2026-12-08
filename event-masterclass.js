@@ -4,7 +4,7 @@
 
    A newspaper front page ("The Aniradichita Times"), built from the event record
    in events-data.js. Date, venue, copy and registration all come from there:
-   paste a link into ticketing.options[0].checkoutUrl to open registrations.
+   tickets, prices, links and closing times are in the event's `ticketing` block.
    ========================================================================== */
 (function () {
   'use strict';
@@ -25,22 +25,31 @@
   var status = H.resolveStatus(e, new Date());
   var past = status === 'past';
   var c = H.cover(e);
-  var opt = H.ticketState(e).options[0];
-  var open = !past && !!opt && opt.state === 'open';
+  var options = H.ticketState(e).options;   /* closed tickets are already left out */
+  var open = !past && options.some(function (o) { return o.state === 'open'; });
   var regLabel = past ? 'This date has passed' : open ? 'Registrations are open' : 'Registrations coming soon';
   var when = H.fullDate(e.date);
   var d = H.wsDates({ startDate: e.date });   /* weekday, day number, month, year */
   var venue = e.venue + (e.location ? ', ' + e.location : '');
   var tba = '<span class="mc-tba">To be announced</span>';
 
-  function button() {
-    if (past || !opt) return '';
-    if (open) {
-      return '<a class="mc-btn" href="' + esc(opt.href) + '" target="_blank" rel="noopener noreferrer">' + esc(opt.buttonLabel) +
-        ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>';
+  function button(o) {
+    if (o.state === 'open') {
+      return '<a class="mc-btn" href="' + esc(o.href) + '" target="_blank" rel="noopener noreferrer" data-ticket-option="' + esc(o.id) + '"' +
+        (o.closesAt ? ' data-closes="' + esc(o.closesAt.toISOString()) + '"' : '') + '>' + esc(o.buttonLabel) +
+        ' <span aria-hidden="true">↗</span><span class="sr-only"> (opens Razorpay in a new tab)</span></a>';
     }
-    return '<button type="button" class="mc-btn mc-btn--soon" aria-disabled="true">' + esc(opt.pendingLabel) + '</button>';
+    return '<button type="button" class="mc-btn mc-btn--soon" aria-disabled="true">' + esc(o.pendingLabel) + '</button>';
   }
+  function tickets() {
+    if (past || !options.length) return '';
+    return '<ul class="mc-tickets">' + options.map(function (o) {
+      return '<li class="mc-ticket mc-ticket--' + esc(o.id) + '"><h3>' + esc(o.label) + '</h3>' +
+        (o.price ? '<p class="mc-price">' + esc(o.price) + '</p>' : '') +
+        '<p class="mc-ticket-note">' + esc(o.detail || '') + '</p>' + button(o) + '</li>';
+    }).join('') + '</ul>';
+  }
+  var fees = options.filter(function (o) { return o.price; }).map(function (o) { return esc(o.label + ': ' + o.price); }).join('<br>');
 
   var masthead =
     '<header class="mc-masthead">' +
@@ -78,7 +87,7 @@
           '<p class="mc-venue">' + esc(venue) + '</p>' +
           (status === 'upcoming' ? H.countdownHtml(e, 'until the masterclass') : '') +
           '<p class="mc-stamp">' + esc(regLabel) + '</p>' +
-          '<a class="mc-link" href="#register">Registration notice ↓</a>' +
+          '<a class="mc-link" href="#register">' + (open ? 'Book your seat' : 'Registration notice') + ' ↓</a>' +
         '</aside>' +
       '</div>' +
     '</section>';
@@ -96,7 +105,7 @@
     ['Date', esc(when)],
     ['Time', e.time ? esc(e.time) : tba],
     ['Venue', esc(venue)],
-    ['Fee', e.entry ? esc(e.entry) : tba],
+    ['Fee', e.entry ? esc(e.entry) : fees || tba],
     ['Organiser', esc(e.organizer)]
   ];
   var details =
@@ -114,9 +123,9 @@
       '<p>' + (past
         ? 'Follow us to hear about the next one.'
         : open
-          ? 'Reserve your place for ' + esc(when) + '.'
+          ? 'Choose your ticket for ' + esc(when) + '. Payment is made on Razorpay’s secure page.'
           : 'The booking desk is not open yet. Keep ' + esc(when) + ' free, and watch this page or our Instagram for the announcement.') + '</p>' +
-      button() +
+      tickets() +
       '<p class="mc-follow"><a href="https://www.instagram.com/aniradichita_theatre_films/" target="_blank" rel="noopener noreferrer">Follow on Instagram<span class="sr-only"> (opens in a new tab)</span></a> · <a href="/contact.html">Ask us a question</a></p>' +
     '</section>';
 

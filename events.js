@@ -136,7 +136,8 @@
     var cls = 'aev-ticket-btn' + (opt.id ? ' aev-ticket-btn--' + esc(opt.id) : '') + (extraCls ? ' ' + extraCls : '');
     if (opt.state === 'open') {
       return '<a class="' + cls + '" href="' + esc(opt.href) + '" target="_blank" rel="noopener noreferrer" data-ticket-option="' + esc(opt.id) + '"' +
-        (opt.provider ? ' data-provider="' + esc(opt.provider) + '"' : '') + '>' +
+        (opt.provider ? ' data-provider="' + esc(opt.provider) + '"' : '') +
+        (opt.closesAt ? ' data-closes="' + esc(opt.closesAt.toISOString()) + '"' : '') + '>' +
         esc(opt.buttonLabel) + ' <span aria-hidden="true">↗</span><span class="sr-only">' + (opt.provider === 'external' ? ' (opens in a new tab)' : ' (opens Razorpay in a new tab)') + '</span></a>';
     }
     if (opt.state === 'coming-soon') {

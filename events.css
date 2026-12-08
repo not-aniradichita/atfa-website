@@ -761,3 +761,6 @@ a.btn-r.aev-lp-btn{color:#fff;}
 .aev-theme-newsprint .aev-cta-row .btn-r{background:#9c141b;color:#fff;}
 .aev-theme-newsprint .aev-share-status{color:#740d13;}
 .aev-theme-newsprint .aev-cd-note{flex-basis:100%;margin:0;}
+.aev-theme-newsprint .aev-ticket-row--early-bird{border-color:#9c141b;background:rgba(156,20,27,.1);}
+.aev-theme-newsprint .aev-ticket-btn:not([aria-disabled]){background:#9c141b;color:#fff;}
+.aev-theme-newsprint .aev-ticket-row-note{color:#4d3632;}
