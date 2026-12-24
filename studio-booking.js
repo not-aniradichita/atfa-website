@@ -144,7 +144,7 @@ function renderSlots(){
     grid.innerHTML=''; hint.textContent='Now select a duration to see available start times.';
     return;
   }
-  hint.innerHTML='Slots run from <b>8 AM to 11 PM</b>. Already-booked hours are <span style="color:#552020;text-decoration:line-through;">crossed out</span>. A '+state.duration+'-hour booking will run consecutively from your chosen start.';
+  hint.innerHTML='Slots run from <b>8 AM to 11 PM</b>. Times that are already booked are <span style="color:#552020;text-decoration:line-through;">crossed out</span>. A '+state.duration+'-hour booking will run consecutively from your chosen start. Your request is held for approval; the time is confirmed once payment is received.';
   const bk=new Set(state.bookings[state.selDate]||[]);
   let html='';
   for(let h=8;h<=22;h++){
@@ -210,7 +210,7 @@ function renderSummary(){
     <div class="total"><span>TOTAL</span><b>₹${total.toLocaleString('en-IN')}</b></div>
   `;
   cta.disabled=state.submitting;
-  cta.textContent=state.submitting?'⏳ Confirming your slot...':'✅ Confirm Booking';
+  cta.textContent=state.submitting?'⏳ Sending your request...':'📩 Request This Slot';
 }
 
 function parseKey(k){const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);}
@@ -305,14 +305,16 @@ const sb={
       document.getElementById('bk_email').value='';
       document.getElementById('bk_notes').value='';
       renderCal(); renderDurations(); renderSlots(); renderAddons(); renderSummary();
-      alert('✅ Booking confirmed!\n\n'+dstr+'\n'+when+' ('+durLabel+' hr)\nTotal: ₹'+total.toLocaleString('en-IN')+
-            '\n\nWe\'ve saved your slot and our team will reach out on '+phone+' / '+email+' to finalise.\n\nHum Aap ke PAaaS Hai! 🎭');
+      alert('📩 Booking request received!\n\n'+dstr+'\n'+when+' ('+durLabel+' hr)\nTotal: ₹'+total.toLocaleString('en-IN')+
+            '\n\nOur team will check availability and approve your request, then send payment details to '+phone+' / '+email+'.\nYour slot is confirmed once payment is received.\n\nHum Aap ke PAaaS Hai! 🎭');
     }else if(out&&out.error==='slot_taken'){
       await loadAvailability();
       renderCal(); renderSlots(); renderSummary();
-      alert('😔 Sorry, that slot was just booked by someone else.\nWe\'ve refreshed availability — please pick another time.');
+      alert('😔 Sorry, that time has just been taken by another booking.\nWe\'ve refreshed availability — please pick another time.');
     }else if(out&&out.error==='past_date'){
       alert('That date has already passed. Please pick an upcoming date.');
+    }else if(out&&out.error==='rate_limited'){
+      alert('You\'ve sent several requests in a short time. Please wait a little while, or email office@aniradichita.com.');
     }else{
       alert('⚠️ We couldn\'t complete your booking. Please check your details and try again.');
     }
